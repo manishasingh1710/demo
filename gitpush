@@ -1,0 +1,472 @@
+terraform:
+open dockerdesktop, create a folder "terraform", create a text document inside it and name it "main.tf"
+main.tf:-
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+terminal:
+terraform init 
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+localhost:8090
+terraform plan
+terraform apply
+terraform state list
+terraform show
+terraform destroy
+
+kubernets:
+open dockker desktop--kubernets-cluster-active
+create a folder "kubernets",
+create files "Deployment.yml" "Service.yml" "index.html" "Dockerfile"
+FROM tomcat:latest
+COPY index.html /usr/local/tomcat/webapps/ROOT/
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kd
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: kd
+  template:
+    metadata:
+      labels:
+        app: kd
+    spec:
+      containers:
+        - name: kd
+          image: i1:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kd
+
+spec:
+  type: NodePort
+
+  selector:
+    app: kd
+
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30089
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 24px; }
+    label { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    #result.success { background: #dcfce7; color: #166534; }
+    #result.error   { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <h1>Login</h1>
+
+  <!-- FIND: the robot locates these by their id -->
+  <label for="username">Username</label>
+  <input id="username" type="text" placeholder="Enter username" />
+
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Enter password" />
+
+  <!-- ACT: the robot clicks this -->
+  <button id="login">Login</button>
+
+  <!-- CHECK: the robot reads this -->
+  <div id="result"></div>
+  <script>
+    document.getElementById('login').addEventListener('click', function () {
+      var username = document.getElementById('username').value;
+      var password = document.getElementById('password').value;
+      var result   = document.getElementById('result');
+
+      result.style.display = 'block';
+
+      if (username === 'student' && password === 'Password123') {
+        result.textContent  = 'Welcome, student!';
+        result.className    = 'success';
+      } else if (username === '') {
+        result.textContent  = 'Your username is invalid!';
+        result.className    = 'error';
+      } else if (password === '') {
+        result.textContent  = 'Your password is invalid!';
+        result.className    = 'error';
+      } else {
+        result.textContent  = 'Invalid credentials.';
+        result.className    = 'error';
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+terminal:-
+docker build -t image01 .
+docker run -d --name container01 -p 9092:80 image01
+kubectl apply -f deployment.yml
+kubectl get deployments
+kubectl get pods
+kubectl apply -f service.yml
+kubectl scale deployment kd --replicas=5
+kubectl get pods
+kubectl scale deployment deployment01 --replicas=2
+kubectl get pods
+kubectl delete pod <pod-name>
+kubectl get pods
+kubectl get endpoints kd
+kubectl describe service kd
+
+Selenium:
+eclipse-maven-quickstart1.1,
+src/main/java-paste code,
+maven repository-selenium -java--latest,
+eclipse-pom.xml-paste-run
+{rightclick folder-properties-(javabuildpath)-library-addlibrary-(JREsystemlibrary)-(executionenvironment)-(java17)-removeothers-apply&close}
+
+package AFT;
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class ioncudos {
+    public static void main(String[] args) throws Exception {
+        String username = "@vvce.ac.in", password = "", expectedTitle = "IONERP";
+        WebDriver driver = new ChromeDriver();
+        try {
+            driver.manage().window().maximize();
+            driver.get("https://vvce.ion-education.in/login");
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(username);
+            driver.findElement(By.id("password")).sendKeys(password);
+            driver.findElement(By.xpath("//button[@type='submit' and normalize-space()='Sign In']")).click();
+            Thread.sleep(3000);
+            String actualTitle = driver.getTitle();
+            boolean isPass = expectedTitle.equals(actualTitle);
+            System.out.println("RESULT: " + (isPass ? "PASS" : "FAIL") + " (Actual Title: " + actualTitle + ")");
+            if (!isPass) throw new AssertionError("Expected: " + expectedTitle + ", Actual: " + actualTitle);
+        } finally {
+            driver.quit();
+        }
+    }
+}
+
+webhook:
+open jeninks, github-new repository-App.java,AppTest.java,Jenkinsfile
+code paste:
+Jenkinsfile:-
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Java application'
+                bat 'javac App.java AppTest.java'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing automated tests'
+                bat 'java -cp . AppTest'
+            }
+        }
+
+        stage('Run Application') {
+            steps {
+                echo 'Running Java application'
+               bat 'java -cp . App'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'CI Pipeline failed'
+        }
+    }
+}
+App.java:-
+public class App {
+
+    public static void main(String[] args) {
+
+        System.out.println("Java Application Running Successfully");
+
+    }
+}
+AppTest.java:-
+public class AppTest {
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 20;
+
+        int sum = a + b;
+
+        System.out.println("Testing Java Application");
+        System.out.println("Value of a: " + a);
+        System.out.println("Value of b: " + b);
+        System.out.println("Calculated sum: " + sum);
+
+        if (sum == 30) {
+            System.out.println("Test Passed");
+        } else {
+            throw new RuntimeException("Test Failed");
+        }
+    }
+}
+jenkins-newitem(anyname)-select pipeline-Githubtriggerpolling(trigger)-SCM(pipeline)-url-main-apply&save
+pinggy.io-copycode
+cmd-paste and enter yes for password- copy either of the link
+github-webhook-ass-paste link-cotenttype:app.json-select:send me everything-add webhhoks
+jenkins-build now
+
+postman:
+dcker running
+Step 1: Pull the API image
+Start Docker Desktop, open Command Prompt and run:
+docker pull anilkumarbh/abh-json:1.0
+docker images
+docker images should list anilkumarbh/abh-json with tag 1.0 .
+
+Step 2: Run the API on port 4000
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+docker rm -f may say No such container: ignore it. It removes any old container with
+the same name.
+-p 4000:3000 means PC port 4000 → container port 3000. The right-hand number
+must stay 3000, because json-server listens on 3000 inside the container.
+docker ps should show devops-api with ports 0.0.0.0:4000->3000/tcp .
+Verify: open http://localhost:4000/posts in a browser. You should see one post with
+"id": 1 .
+
+Step 3: Send requests and test them in Postman
+1. Open Postman from the Start menu. On the sign-in screen choose Continue with the
+lightweight API Client (or Skip and go to the app). Do not sign in.
+2. For each request below: select the method, type the URL, add the body if shown
+(Body → raw → JSON), paste the test script, then click Send.
+3. Paste test scripts in the Tests tab (older Postman) or Scripts → Post-response (newer
+Postman).
+4. Check the status in the response panel, then open Test Results: every test should
+show PASS.
+The first POST on a fresh container creates id 2. If your POST returns another id, use that
+number in requests 3 to 6.
+
+Page 3 of 7
+
+1. POST: create a post
+POST http://localhost:4000/posts
+Body:
+{
+"title": "DevOps Lab Exam",
+"body": "Testing POST via Docker",
+"userId": 1
+}
+Tests:
+pm.test("Status 201", () => pm.response.to.have.status(201));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+2. GET: all posts
+GET http://localhost:4000/posts
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+3. GET: one post by id
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+4. PUT: update the post
+PUT http://localhost:4000/posts/2
+Body:
+{
+"title": "Updated Local Post",
+"body": "Updated via PUT",
+"userId": 1
+}
+
+Page 4 of 7
+
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Update", () =>
+pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
+
+5. DELETE: remove the post
+DELETE http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+6. GET after delete: negative test
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 404", () => pm.response.to.have.status(404));
+
+automated:
+login GitHub, Jenkins
+jenkins-newitem-pipeline-ok-script(SCM)-git-url-main-apply&save
+Jenkinsfile:-
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
+
+    stages {
+        stage('1. Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('2. Application Build & Test') {
+            steps {
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
+            }
+        }
+
+        stage('3. Build & Tag Docker Image') {
+            steps {
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+            }
+        }
+
+        stage('4. Push Image to Registry') {
+            steps {
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+    }
+}
+app.py:-
+print("shivani T J")
+Dockerfile:-FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+cmd:-
+python --version
+where python
+{Pulling and Docker Registry
+------------------------------------------------------------
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
+
+Check the iamge is pushed in to the Registry
+--------------------------------------------------------
+http://localhost:5000/v2/student-demo-app/tags/list
+
+python command not found fx
+--------------------------------
+'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python311\\python.exe test.py'
+
+Delete the image and pull from the Registry
+------------------------------------------------------------------
+docker pull localhost:5000/anil-demo-app:1
+}
+>>select the code which has bin in it
+github-Jenkinsfile-paste with //
+jenkins->build now
